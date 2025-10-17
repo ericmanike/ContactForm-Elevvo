@@ -1,12 +1,46 @@
-# React + Vite
+# Internship Portal (Dark Mode by Default)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple full-stack app where companies can post internships and students can apply. The frontend is Vite + React with Tailwind styles (dark theme by default). The backend is Express with SQLite (better-sqlite3). Resumes can be uploaded in PDF/DOC/DOCX.
 
-Currently, two official plugins are available:
+## Features
+- Companies: create companies, post internships
+- Students: view internships, submit applications with optional resume upload
+- API: `/api/companies`, `/api/internships`, `/api/applications`
+- Dark mode UI by default
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting Started
 
-## Expanding the ESLint configuration
+1. Install dependencies:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+2. Start the dev servers (client + API):
+
+```bash
+npm run dev
+```
+
+- Client runs on `http://localhost:5173`
+- API runs on `http://localhost:5174`
+- Vite proxies `/api/*` to the API
+
+The SQLite database is created at `db/app.db` automatically.
+
+## API Overview
+
+- POST `/api/companies` { name, website? } → { id, name, website }
+- POST `/api/internships` { companyId, title, description, location?, isRemote?, stipend?, deadline? } → { id }
+- GET `/api/internships` → list with company info
+- POST `/api/applications` (multipart/form-data) fields: internshipId, fullName, email, coverLetter?, resume(File)
+
+Uploads are stored in `uploads/resumes` and served from `/uploads/resumes/...`.
+
+## Production build
+
+```bash
+npm run build
+```
+
+Then run only the server if you deploy the API separately. If you want to serve a static build, configure Express to serve `dist` (not required for dev in this setup).
